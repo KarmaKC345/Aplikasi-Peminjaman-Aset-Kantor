@@ -1,0 +1,65 @@
+/* ---------- Stiker label aset ---------- */
+.asset-tag {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1px 8px 1px 17px;
+  border-radius: var(--radius-tag);
+  background: var(--label);
+  color: var(--ink);
+  white-space: nowrap;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+}
+/* lubang paku keling di sisi kiri stiker */
+.asset-tag::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: rgba(28, 43, 45, 0.45);
+}
+.asset-tag-code {
+  font-family: var(--font-tag);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+.asset-tag-lg {
+  padding: 16px 28px 20px 46px;
+  border-radius: 6px;
+  transform: rotate(-2.5deg);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 18px 30px -18px rgba(0, 0, 0, 0.6);
+}
+.asset-tag-lg::before {
+  left: 18px;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--ink);
+}
+.asset-tag-lg .asset-tag-caption {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--label-ink);
+}
+.asset-tag-lg .asset-tag-code {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+/* barcode Code 128 asli (komponen Barcode); stiker lebar memberi quiet zone di kiri-kanan */
+.asset-tag-lg .barcode {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-top: 12px;
+}
+

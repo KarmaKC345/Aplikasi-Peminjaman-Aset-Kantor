@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Pinjam Aset — sistem visual
+   Satu elemen yang menonjol: stiker label inventaris (kuning) untuk kode aset.
+   Selebihnya tenang: tinta hijau-gelap, kertas abu dingin, hijau pinus untuk aksi.
+   ========================================================================== */
+
+:root {
+  --ink: #1c2b2d;
+  --ink-soft: #4a5a5c;
+  --ink-faint: #6b7a7b;
+  --paper: #eef1ef;
+  --surface: #ffffff;
+  --line: #d5dcd8;
+  --line-strong: #b9c4be;
+
+  --pine: #1f5c4a;
+  --pine-dark: #164537;
+  --pine-soft: #e1eee8;
+  --label: #f2c14e;
+  --label-soft: #fbefcc;
+  --label-ink: #6b4a00;
+  --brick: #b42318;
+  --brick-soft: #fbe9e7;
+  --steel: #2f5d7c;
+  --steel-soft: #e3edf4;
+  --neutral-soft: #e7ebe9;
+
+  --font-ui: 'Plus Jakarta Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-tag: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+  --radius-panel: 8px;
+  --radius-control: 6px;
+  --radius-tag: 3px;
+
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01';
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+.muted { color: var(--ink-faint); }
+.small { font-size: 13px; }
+.nowrap { white-space: nowrap; }
+.text-danger { color: var(--brick); }
+
+:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 2px;
+}
+

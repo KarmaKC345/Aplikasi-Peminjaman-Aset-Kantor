@@ -1,0 +1,22 @@
+/* ---------- Status ---------- */
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.badge-success { background: var(--pine-soft); color: var(--pine); }
+.badge-warning { background: var(--label-soft); color: var(--label-ink); }
+.badge-danger { background: var(--brick-soft); color: var(--brick); }
+.badge-info { background: var(--steel-soft); color: var(--steel); }
+.badge-neutral { background: var(--neutral-soft); color: var(--ink-soft); }
+
+.badge-group { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+/* Terlambat: satu-satunya badge solid, karena butuh tindakan segera */
+.badge-overdue { background: var(--brick); color: #fff; }
+.table tbody tr.row-overdue td { background: #fdf6f5; }
+.table tbody tr.row-overdue:hover td { background: #fbefed; }
+

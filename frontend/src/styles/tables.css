@@ -1,0 +1,149 @@
+/* ---------- Filter status ---------- */
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 4px;
+  border-radius: var(--radius-panel);
+  background: var(--neutral-soft);
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.tab:hover { color: var(--ink); }
+.tab-active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(28, 43, 45, 0.12); }
+.tab-count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: rgba(28, 43, 45, 0.08);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.tab-active .tab-count { background: var(--label); color: var(--ink); }
+
+.tab-alert .tab-count { background: var(--brick); color: #fff; }
+.tab-active.tab-alert .tab-count { background: var(--brick); color: #fff; }
+
+/* ---------- Pencarian & halaman ---------- */
+.section-tools { display: flex; align-items: center; gap: 10px; }
+.search-field { position: relative; width: 300px; max-width: 100%; }
+.search-field input {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 32px 7px 34px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+.search-field input::-webkit-search-cancel-button { display: none; }
+.search-field input:hover { border-color: var(--ink-faint); }
+.search-field input:focus {
+  outline: none;
+  border-color: var(--pine);
+  box-shadow: 0 0 0 3px rgba(31, 92, 74, 0.16);
+}
+/* kaca pembesar dari lingkaran + gagang */
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -7px;
+  border: 2px solid var(--ink-faint);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.search-icon::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  width: 6px;
+  height: 2px;
+  background: var(--ink-faint);
+  transform: rotate(45deg);
+}
+.search-clear {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.search-clear:hover { background: var(--neutral-soft); color: var(--ink); }
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.pagination-info { font-variant-numeric: tabular-nums; }
+.pagination-controls { display: inline-flex; align-items: center; gap: 10px; }
+.pagination-page { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- Tabel ---------- */
+.table-wrap { overflow-x: auto; }
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.table th {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--line);
+  background: #f6f8f7;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-soft);
+  text-align: left;
+  white-space: nowrap;
+}
+.table th:first-child { border-top-left-radius: var(--radius-panel); }
+.table th:last-child { border-top-right-radius: var(--radius-panel); }
+.table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.table tbody tr:last-child td { border-bottom: none; }
+.table tbody tr:hover td { background: #fafbfa; }
+.table-state { padding: 40px 16px !important; text-align: center; }
+.cell-asset { min-width: 170px; }
+.cell-person { min-width: 160px; }
+.cell-sub { margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+.cell-wrap { min-width: 150px; max-width: 260px; overflow-wrap: anywhere; }
+.col-actions { width: 1%; text-align: right; white-space: nowrap; }
+.table th.col-actions { text-align: right; }
+.action-group { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; }
+

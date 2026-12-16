@@ -1,0 +1,46 @@
+/* ---------- Login ---------- */
+.login-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  min-height: 100vh;
+}
+.login-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 40px 56px 64px;
+  background: var(--ink);
+  color: #fff;
+}
+.login-hero { max-width: 34rem; }
+.login-hero .asset-tag-lg { margin-bottom: 44px; }
+.login-hero h1 {
+  font-size: 34px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+.login-hero p { margin-top: 14px; font-size: 16px; color: rgba(255, 255, 255, 0.72); max-width: 40ch; }
+
+.login-panel {
+  display: grid;
+  place-items: center;
+  padding: 48px 32px;
+}
+.login-form { width: 100%; max-width: 360px; }
+.login-form h2 { font-size: 26px; font-weight: 750; }
+.login-form > .muted { margin: 4px 0 28px; }
+
+.demo-accounts {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.demo-accounts summary { font-weight: 600; color: var(--ink-soft); cursor: pointer; }
+.demo-accounts dl { display: grid; gap: 4px; margin: 10px 0 0; }
+.demo-accounts dl div { display: grid; grid-template-columns: 80px 1fr; }
+.demo-accounts dt { color: var(--ink-faint); }
+.demo-accounts dd { margin: 0; font-variant-numeric: tabular-nums; }
+

@@ -1,0 +1,136 @@
+/* ---------- Form ---------- */
+.field { margin-bottom: 16px; }
+.field label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+.required { color: var(--brick); }
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.field textarea { min-height: 84px; resize: vertical; }
+.field input:hover,
+.field select:hover,
+.field textarea:hover { border-color: var(--ink-faint); }
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--pine);
+  box-shadow: 0 0 0 3px rgba(31, 92, 74, 0.16);
+}
+.field-error input,
+.field-error select,
+.field-error textarea { border-color: var(--brick); }
+.field-error input:focus,
+.field-error select:focus,
+.field-error textarea:focus { box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.14); }
+.field-message { margin-top: 5px; font-size: 13px; color: var(--brick); }
+.field-hint { margin-top: 5px; font-size: 13px; color: var(--ink-faint); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+
+/* ---------- Dropdown kustom (Select) ---------- */
+.select { position: relative; }
+.select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px 8px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.select-trigger:hover { border-color: var(--ink-faint); }
+.select-trigger:focus-visible,
+.select.is-open .select-trigger {
+  outline: none;
+  border-color: var(--pine);
+  box-shadow: 0 0 0 3px rgba(31, 92, 74, 0.16);
+}
+.field-error .select-trigger { border-color: var(--brick); }
+.field-error .select-trigger:focus-visible { box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.14); }
+.select-placeholder { color: var(--ink-faint); }
+/* panah dari dua sisi border, berputar saat daftar terbuka */
+.select-chevron {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-right: 2px solid var(--ink-soft);
+  border-bottom: 2px solid var(--ink-soft);
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+.select.is-open .select-chevron { margin-top: 4px; transform: rotate(-135deg); }
+
+.select-popup {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  max-height: 240px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 16px 32px -16px rgba(28, 43, 45, 0.4);
+  animation: pop-in 0.12s ease-out;
+}
+.select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-control);
+  font-size: 14px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.select-option.is-active { background: var(--pine-soft); color: var(--ink); }
+.select-option.is-selected { color: var(--ink); font-weight: 650; }
+.select-check { color: var(--pine); font-weight: 700; }
+/* "+ Kategori baru…": dipisah garis dan berwarna aksi */
+.select-option.is-separated {
+  position: relative;
+  margin-top: 9px;
+  color: var(--pine);
+  font-weight: 650;
+}
+.select-option.is-separated::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -4px;
+  right: -4px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Kategori baru (dari dropdown kategori) ---------- */
+.category-new {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.category-new .link-btn { font-size: 13px; }
+

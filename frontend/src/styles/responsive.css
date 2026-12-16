@@ -1,0 +1,32 @@
+/* ---------- Layar kecil ---------- */
+@media (max-width: 860px) {
+  .login-screen { grid-template-columns: 1fr; }
+  .login-intro { gap: 28px; padding: 24px 24px 36px; }
+  .login-hero .asset-tag-lg { margin-bottom: 24px; }
+  .asset-tag-lg .asset-tag-code { font-size: 40px; }
+  .login-hero h1 { font-size: 24px; }
+  .login-panel { padding: 32px 24px 48px; }
+}
+
+@media (max-width: 720px) {
+  .topbar-inner { padding: 10px 16px; }
+  .page { padding: 28px 16px 48px; }
+  .page-heading h1 { font-size: 24px; }
+  .section-head { flex-direction: column; align-items: flex-start; }
+  .section-head { align-items: stretch; }
+  .section-tools { flex-wrap: wrap; }
+  .search-field { width: 100%; }
+  .pagination { flex-direction: column; align-items: flex-start; }
+  .form-grid { grid-template-columns: 1fr; }
+  .user-meta { display: none; }
+  .tabs { display: flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
