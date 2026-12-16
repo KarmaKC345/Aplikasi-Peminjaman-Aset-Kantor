@@ -212,8 +212,23 @@ frontend/src/
 ├── components/  modal, field form, badge status, toast, layout
 ├── features/    admin/ dan user/: tabel dan pop-up per halaman
 ├── lib/         skema validasi Zod, utilitas tanggal, hook pemuatan data
-└── pages/       LoginPage, AdminPage, UserPage
+├── pages/       LoginPage, AdminPage, UserPage
+└── styles/      stylesheet per bagian (tombol, tabel, form, pop-up, …); index.css mengatur urutannya
 ```
+
+**Backend dikelompokkan per fitur, bukan per layer.** Alih-alih folder `controller/`, `service/`,
+`repository/`, dan `entity/` yang masing-masing berisi semua fitur, setiap fitur (`asset`, `loan`, `auth`)
+menyimpan controller, service, repository, entity, dan DTO-nya dalam satu package. Mengubah satu fitur
+cukup membuka satu folder, dan kelas yang hanya dipakai di dalam fitur itu tidak perlu dibuat publik ke
+seluruh aplikasi. Layer tetap terpisah di dalam setiap fitur: controller hanya memetakan HTTP, aturan
+bisnis berada di service dan entity, dan akses data di repository. Kode yang dipakai bersama ada di
+`common/` dan `config/`.
+
+Service ditulis sebagai satu kelas tanpa pasangan interface `…ServiceImpl`, karena setiap service hanya
+punya satu implementasi; test unit tetap bisa memalsukan dependensinya dengan Mockito.
+
+Di frontend, test diletakkan di samping file yang diujinya (`Modal.jsx` dan `Modal.test.jsx`), sedangkan
+test end-to-end ada di `frontend/e2e/`.
 
 ---
 
